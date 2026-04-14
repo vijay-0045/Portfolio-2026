@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijay Pratap Bhadoriya | Portfolio</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .dark body {
+            background-color: #0a0c10;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-[100] border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#0a0c10]/70 glass-nav">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <!-- Simple Logo: Only V -->
+                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-black group-hover:scale-110 transition-transform shadow-lg shadow-indigo-500/20">V</div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#home" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Start</a>
+                    <a href="#about" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Expertise</a>
+                    <a href="#projects" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Works</a>
+                    <a href="#education" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Education</a>
+                    <a href="#contact" class="px-4 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Connect</a>
+                    
+                    <div class="h-6 w-[1px] bg-slate-200 dark:bg-slate-800 mx-4"></div>
+                    
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-600 dark:text-slate-400">
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Buttons -->
+                <div class="flex items-center gap-4 md:hidden">
+                    <button class="mobile-theme-toggle p-2 text-slate-600 dark:text-slate-400">
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 text-slate-600 dark:text-slate-400">
+                        <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0a0c10] border-b border-slate-200 dark:border-slate-800 py-4 px-6 space-y-2">
+            <a href="#home" class="mobile-link block w-full text-left py-3 px-4 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">Start</a>
+            <a href="#about" class="mobile-link block w-full text-left py-3 px-4 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">Expertise</a>
+            <a href="#projects" class="mobile-link block w-full text-left py-3 px-4 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">Works</a>
+            <a href="#education" class="mobile-link block w-full text-left py-3 px-4 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+            <a href="#contact" class="mobile-link block w-full text-left py-3 px-4 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">Connect</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-48 pb-32 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-full -z-10 opacity-30 pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-indigo-500/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-violet-500/20 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100/50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold uppercase tracking-widest mb-8 border border-indigo-200/50 dark:border-indigo-800/50">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                    Seeking Jobs & Internships
+                </div>
+                <h1 class="text-5xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9]">
+                    CREATING <span class="text-indigo-600">INSIGHTS</span> <br/>
+                    FROM RAW DATA.
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl leading-relaxed">
+                    I am Vijay Pratap Bhadoriya, a B.Tech Computer Science student focused on building intelligent solutions and data-driven architectures.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 items-center">
+                    <a href="#contact" class="px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl transition-all shadow-xl shadow-indigo-500/20 flex items-center gap-2 group">
+                        Start a Conversation <i data-lucide="arrow-up-right" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform w-5 h-5"></i>
+                    </a>
+                    
+                    <a href="./vijay296resume.pdf" download="Vijay_Bhadoriya_Resume.pdf" class="px-8 py-4 bg-white dark:bg-slate-800 border-2 border-indigo-500/50 text-slate-900 dark:text-slate-100 font-bold rounded-2xl hover:bg-indigo-50 hover:dark:bg-indigo-900/20 transition-all flex items-center gap-2 group shadow-lg shadow-indigo-500/10">
+                        <i data-lucide="file-down" class="w-6 h-6 text-indigo-600 dark:text-indigo-400 group-hover:translate-y-0.5 transition-transform"></i> Download Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="py-12 border-y border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center md:text-left">
+            <div>
+                <h4 class="text-3xl font-bold mb-1">2027</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 uppercase tracking-widest font-bold">Passing Year</p>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-0 md:pl-8">
+                <h4 class="text-3xl font-bold mb-1">Gwalior</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 uppercase tracking-widest font-bold">Base Location</p>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-0 md:pl-8">
+                <h4 class="text-3xl font-bold mb-1">ITM</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 uppercase tracking-widest font-bold">Institution</p>
+            </div>
+            <div class="border-l border-slate-200 dark:border-slate-800 pl-0 md:pl-8">
+                <h4 class="text-3xl font-bold mb-1">Impact</h4>
+                <p class="text-sm text-slate-500 dark:text-slate-400 uppercase tracking-widest font-bold">Ready to Contribute</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise -->
+    <section id="about" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-3 gap-16 items-start">
+                <div class="lg:sticky lg:top-32">
+                    <h2 class="text-4xl font-black mb-6 tracking-tight uppercase leading-none">My<br><span class="text-indigo-600">Expertise.</span></h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
+                        Aspiring software engineer and data analyst with a deep interest in AI-driven technologies. I specialize in transforming raw data into actionable insights and building functional tools.
+                    </p>
+                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Current Location</p>
+                            <p class="font-bold">Gwalior, MP</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+                    <div class="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl hover:border-indigo-500 transition-colors group">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl text-indigo-600 w-fit mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Data & AI</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">Power BI</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">SQL</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">Data Analytics</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">AI & LLMs</span>
+                        </div>
+                    </div>
+
+                    <div class="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl hover:border-indigo-500 transition-colors group">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-800 rounded-2xl text-indigo-600 w-fit mb-6 group-hover:scale-110 transition-transform">
+                            <i data-lucide="code-2" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Engineering</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">HTML5</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">CSS3</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">JavaScript</span>
+                            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-semibold">Problem Solving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects (Selected Works) -->
+    <section id="projects" class="py-32 bg-slate-100 dark:bg-[#06070a] text-slate-900 dark:text-white transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <div>
+                    <h2 class="text-4xl font-black tracking-tight mb-2 uppercase">Selected Works.</h2>
+                    <p class="text-slate-500 dark:text-slate-400 font-medium">Practical applications of engineering and analytics.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="group relative bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] overflow-hidden hover:border-indigo-500/50 transition-all p-8 md:p-12 shadow-sm">
+                    <span class="px-4 py-1.5 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 rounded-full text-xs font-bold uppercase tracking-widest inline-block mb-12">Utility Tool</span>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">QR Code Generator</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed">A high-performance tool for instant encoding of text data into standard QR formats.</p>
+                    <ul class="space-y-4 mb-10 text-slate-500 dark:text-slate-300">
+                        <li class="flex items-start gap-3"><div class="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0"></div> Optimized encoding logic</li>
+                        <li class="flex items-start gap-3"><div class="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0"></div> Clean, minimalist interface</li>
+                    </ul>
+                    <div class="flex gap-2">
+                        <span class="text-xs font-bold text-indigo-500">#JavaScript</span>
+                        <span class="text-xs font-bold text-indigo-500">#Frontend</span>
+                    </div>
+                </div>
+
+                <div class="group relative bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] overflow-hidden hover:border-indigo-500/50 transition-all p-8 md:p-12 shadow-sm">
+                    <span class="px-4 py-1.5 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 rounded-full text-xs font-bold uppercase tracking-widest inline-block mb-12">Data Visualization</span>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-6 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Power BI Analytics</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg mb-8 leading-relaxed">Interactive dashboard providing high-level insights from complex raw datasets.</p>
+                    <ul class="space-y-4 mb-10 text-slate-500 dark:text-slate-300">
+                        <li class="flex items-start gap-3"><div class="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0"></div> Data cleaning & transformation</li>
+                        <li class="flex items-start gap-3"><div class="mt-2 w-1.5 h-1.5 rounded-full bg-indigo-500 flex-shrink-0"></div> Predictive visual reporting</li>
+                    </ul>
+                    <div class="flex gap-2">
+                        <span class="text-xs font-bold text-indigo-500">#PowerBI</span>
+                        <span class="text-xs font-bold text-indigo-500">#SQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-32 bg-slate-50 dark:bg-[#0a0c10] transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-4xl font-black mb-20 text-center tracking-tight uppercase">Academic Pathway.</h2>
+            <div class="space-y-12">
+                <!-- B.Tech -->
+                <div class="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-sm">
+                    <div>
+                        <span class="text-indigo-600 font-bold text-sm">2023 — 2027</span>
+                        <h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-white uppercase tracking-tight">B.Tech in Computer Science</h3>
+                        <p class="text-slate-600 dark:text-slate-400 font-medium">ITM, Gwalior</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="px-4 py-1.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full font-bold text-sm border border-indigo-100 dark:border-indigo-800">6.5 CGPA</span>
+                        <span class="px-4 py-1.5 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full font-bold text-sm">3rd Year</span>
+                    </div>
+                </div>
+
+                <!-- Class XII -->
+                <div class="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 opacity-95 shadow-sm">
+                    <div>
+                        <span class="text-indigo-600 font-bold text-sm">2023</span>
+                        <h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-white uppercase tracking-tight">Class XII (M.P Board)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 font-medium">Higher Secondary Education</p>
+                    </div>
+                    <span class="px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-300 rounded-full font-bold text-sm border border-slate-200 dark:border-slate-700">68%</span>
+                </div>
+
+                <!-- Class X -->
+                <div class="p-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] flex flex-col md:flex-row justify-between items-start md:items-center gap-6 opacity-90 shadow-sm">
+                    <div>
+                        <span class="text-indigo-600 font-bold text-sm">2021</span>
+                        <h3 class="text-2xl font-bold mt-1 text-slate-900 dark:text-white uppercase tracking-tight">Class X (M.P Board)</h3>
+                        <p class="text-slate-600 dark:text-slate-400 font-medium">High School Education</p>
+                    </div>
+                    <span class="px-4 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-300 rounded-full font-bold text-sm border border-slate-200 dark:border-slate-700">80%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-32 bg-indigo-600 text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 blur-[100px]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-5xl md:text-7xl font-black mb-8 tracking-tighter leading-tight uppercase">Ready for the<br>next big step?</h2>
+                    <p class="text-xl text-indigo-100 mb-12 max-w-lg leading-relaxed">
+                        I'm actively seeking job and internship roles in Data Engineering, Fullstack Development, and AI Research.
+                    </p>
+                    <a href="mailto:vijaypratapbhadoriya6@gmail.com" class="text-2xl font-bold hover:underline underline-offset-8 transition-all">
+                        vijaypratapbhadoriya6@gmail.com
+                    </a>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <a href="mailto:vijaypratapbhadoriya6@gmail.com" class="p-8 bg-white/10 hover:bg-white/20 rounded-[2rem] border border-white/10 backdrop-blur-md transition-all group">
+                        <i data-lucide="mail" class="mb-4 text-white group-hover:scale-110 transition-transform w-8 h-8"></i>
+                        <h3 class="text-xl font-bold mb-1">Email Me</h3>
+                        <p class="text-sm text-indigo-100">Quick response within 24h</p>
+                    </a>
+                    <a href="tel:+919691390454" class="p-8 bg-white/10 hover:bg-white/20 rounded-[2rem] border border-white/10 backdrop-blur-md transition-all group">
+                        <i data-lucide="phone" class="mb-4 text-white group-hover:scale-110 transition-transform w-8 h-8"></i>
+                        <h3 class="text-xl font-bold mb-1">Call</h3>
+                        <p class="text-sm text-indigo-100">+91-9691390454</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white dark:bg-[#06070a] border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-slate-900 dark:bg-slate-100 rounded flex items-center justify-center text-white dark:text-slate-900 font-bold text-xs">V</div>
+                <p class="text-slate-500 text-sm font-medium">© 2026 Vijay Pratap Bhadoriya</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
